@@ -104,3 +104,9 @@ An AWS Budget alerts at five dollars.
 MongoDB was chosen over a relational store because it absorbs several source schemas and keeps the raw provenance while its aggregation pipeline handles the analytics. The backend runs on ECS on EC2 rather than Fargate so that a free tier t3.micro can stay up around the clock at no cost. A single CloudFront distribution fronts both tiers instead of an application load balancer, which removes CORS and mixed content and keeps HTTPS free. The pipeline authenticates with OIDC rather than stored access keys, since short lived credentials scoped to the repository cannot leak the way static keys do. The anomaly rules are statistical rather than machine learned because there are no fraud labels and a transparent rule can always be justified to a user. The database credential sits in Secrets Manager rather than in a plaintext environment variable, so the password never appears in the task definition.
 
 The full decision records, with the alternatives considered and the trade offs for each, are in [docs/DECISIONS.md](docs/DECISIONS.md).
+
+## How to run locally
+
+1. Copy `.env.example` to `.env` and fill in values
+2. Run `./mvnw spring-boot:run`
+3. Open http://localhost:8080
