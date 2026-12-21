@@ -194,6 +194,7 @@ onUnmounted(() => { window.removeEventListener('keydown', onKey); mq && mq.remov
             <div class="divider"></div>
             <span class="lbl">Top agencies</span>
             <button v-for="a in topAgencies" :key="a.name" class="ta" @click="pickAgency(a.name)">
+              <span class="tip">{{ a.name }}</span>
               <div class="ta-row"><span class="ta-name">{{ a.name }}</span><span class="ta-val">{{ a.val }}</span></div>
               <div class="ta-track"><div class="ta-fill" :style="{ width: a.w }"></div></div>
             </button>
@@ -234,7 +235,7 @@ onUnmounted(() => { window.removeEventListener('keydown', onKey); mq && mq.remov
                   <tr v-for="t in rows" :key="t.id" :class="{ sel: selected && selected.id === t.id }" @click="selected = t">
                     <td>
                       <div class="agency"><svg class="aic"><use :href="agencyIcon(t.agency)"/></svg>{{ t.agency ?? '' }}</div>
-                      <div class="recipient">{{ t.recipient ?? '' }}</div>
+                      <div class="recipient" :title="t.recipient">{{ t.recipient ?? '' }}</div>
                     </td>
                     <td class="num amount">{{ compact(t.amount) }}</td>
                     <td class="date">{{ t.actionDate ?? '' }}</td>
@@ -349,7 +350,9 @@ onUnmounted(() => { window.removeEventListener('keydown', onKey); mq && mq.remov
 select.ipt { appearance: none; -webkit-appearance: none; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%235c5a55' stroke-width='1.3'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 11px center; padding-right: 26px; cursor: pointer; }
 
 .topagencies { display: flex; flex-direction: column; gap: 10px; }
-.ta { all: unset; cursor: pointer; display: flex; flex-direction: column; gap: 4px; }
+.ta { all: unset; position: relative; cursor: pointer; display: flex; flex-direction: column; gap: 4px; }
+.tip { position: absolute; left: 0; bottom: 100%; margin-bottom: 6px; max-width: 260px; background: var(--ink); color: var(--paper); font-size: 11px; line-height: 1.35; padding: 6px 9px; border-radius: 4px; white-space: normal; opacity: 0; pointer-events: none; transform: translateY(3px); transition: opacity .12s, transform .12s; z-index: 10; box-shadow: 0 6px 16px rgba(0,0,0,.16); }
+.ta:hover .tip, .ta:focus-visible .tip { opacity: 1; transform: none; }
 .ta-row { display: flex; justify-content: space-between; gap: 8px; font-size: 11.5px; }
 .ta-name { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .ta-val { color: var(--ink-2); flex: none; }

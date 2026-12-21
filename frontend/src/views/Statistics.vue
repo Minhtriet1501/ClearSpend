@@ -182,11 +182,12 @@ onUnmounted(() => killCharts())
           <section class="card">
             <div class="chead"><h2>Top agencies by spend</h2><span class="note">Share of {{ sTotalValue }}</span></div>
             <div v-if="topAgencies.length" class="bars">
-              <div v-for="a in topAgencies" :key="a.name" class="barrow">
-                <span class="bl" :title="a.name">{{ a.name }}</span>
+              <button v-for="a in topAgencies" :key="a.name" class="barrow click" @click="openAgency(a.name)" :aria-label="`View ${a.name}`">
+                <span class="tip">{{ a.name }}</span>
+                <span class="bl">{{ a.name }}</span>
                 <div class="btrack"><div class="bfill" :style="{ width: a.w }"></div></div>
                 <span class="bv"><b>{{ a.val }}</b><span class="muted"> · {{ a.pct }}</span></span>
-              </div>
+              </button>
             </div>
             <p v-else class="state">No data.</p>
           </section>
@@ -238,7 +239,8 @@ onUnmounted(() => killCharts())
             <div class="chead"><h2>Top recipients</h2><span class="note">Share of agency spend</span></div>
             <div v-if="ddRecipients.length" class="bars">
               <div v-for="r in ddRecipients" :key="r.name" class="barrow">
-                <span class="bl" :title="r.name">{{ r.name }}</span>
+                <span class="tip">{{ r.name }}</span>
+                <span class="bl">{{ r.name }}</span>
                 <div class="btrack"><div class="bfill" :style="{ width: r.w }"></div></div>
                 <span class="bv"><b>{{ r.val }}</b><span class="muted"> · {{ r.pct }}</span></span>
               </div>
@@ -301,8 +303,13 @@ onUnmounted(() => killCharts())
 
 /* horizontal bars */
 .bars { display: flex; flex-direction: column; gap: 11px; }
-.barrow { display: grid; grid-template-columns: minmax(64px, 110px) minmax(0, 1fr) 118px; gap: 12px; align-items: center; }
+.barrow { position: relative; display: grid; grid-template-columns: minmax(64px, 110px) minmax(0, 1fr) 118px; gap: 12px; align-items: center; }
+button.barrow { cursor: pointer; font: inherit; color: inherit; text-align: left; border: 0; background: none; padding: 1px 0; width: 100%; box-sizing: border-box; }
+button.barrow:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; border-radius: 4px; }
+.barrow.click:hover .bfill { background: var(--red); }
 .bl { font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-size: 12px; }
+.tip { position: absolute; left: 0; bottom: 100%; margin-bottom: 6px; max-width: 300px; background: var(--ink); color: var(--paper); font-size: 11px; line-height: 1.35; padding: 6px 9px; border-radius: 4px; white-space: normal; opacity: 0; pointer-events: none; transform: translateY(3px); transition: opacity .12s, transform .12s; z-index: 10; box-shadow: 0 6px 16px rgba(0,0,0,.16); }
+.barrow:hover .tip, button.barrow:focus-visible .tip { opacity: 1; transform: none; }
 .btrack { height: 14px; background: #f3f1ec; border-radius: 2px; }
 .bfill { height: 14px; background: var(--ink); border-radius: 2px; min-width: 3px; }
 .bv { text-align: right; font-size: 12px; white-space: nowrap; }
