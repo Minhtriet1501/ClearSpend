@@ -150,9 +150,22 @@ h1 { margin: 0; font-size: clamp(36px, 6vw, 76px); line-height: 1.05; font-weigh
 
 /* ---- statement receipt ---- */
 .statement {
+  position: relative;
   width: 100%; max-width: 560px; margin-top: 48px;
-  background: var(--paper); border: 1px solid var(--line); border-radius: 4px;
+  background: var(--paper); border-left: 1px solid var(--line); border-right: 1px solid var(--line);
   padding: 32px 36px 28px; box-sizing: border-box; text-align: left;
+}
+.statement::before, .statement::after {
+  content: ""; position: absolute; left: 0; right: 0; height: 8px;
+  background-repeat: repeat-x; background-size: 16px 8px;
+}
+.statement::before {
+  top: -8px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='8' viewBox='0 0 16 8'%3E%3Cpath d='M0 8 L8 0 L16 8 Z' fill='%23ffffff'/%3E%3C/svg%3E");
+}
+.statement::after {
+  bottom: -8px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='8' viewBox='0 0 16 8'%3E%3Cpath d='M0 0 L8 8 L16 0 Z' fill='%23ffffff'/%3E%3C/svg%3E");
 }
 .shead { display: flex; justify-content: space-between; font-size: 12px; letter-spacing: 0.14em; color: var(--ink-2); }
 .dash { border: 0; border-top: 1.5px dashed var(--ink-3); margin: 18px 0; }

@@ -323,7 +323,8 @@ onUnmounted(() => { window.removeEventListener('keydown', onKey); mq && mq.remov
 .divider { border-top: 1px dashed var(--line-2); margin: 4px 0; }
 
 /* summary bar */
-.summary-bar { background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius); padding: 16px 20px; display: flex; flex-wrap: wrap; gap: 28px; align-items: center; }
+.summary-bar { position: relative; background: var(--paper); border: 1px solid var(--line); border-bottom: none; border-radius: var(--radius) var(--radius) 0 0; padding: 16px 20px; display: flex; flex-wrap: wrap; gap: 28px; align-items: center; }
+.summary-bar::after { content: ""; position: absolute; left: 0; right: 0; bottom: -8px; height: 8px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='8' viewBox='0 0 16 8'%3E%3Cpath d='M0 0 L8 8 L16 0 Z' fill='%23ffffff'/%3E%3C/svg%3E") repeat-x; background-size: 16px 8px; }
 .sb-stmt { display: flex; flex-direction: column; gap: 3px; }
 .sb-sub { font-size: 12px; }
 .vline { align-self: stretch; border-left: 1px dashed var(--line-2); }
