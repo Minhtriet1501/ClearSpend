@@ -69,11 +69,12 @@ function next() { if (!info.value.last) { page.value++; load() } }
 
 function chip(key) {
   activeChip.value = key
-  if (key === 'all') { severity.value = '' }
-  else if (key === 'flagged') { severity.value = 'ANY' }
+  // chips collectively own these fields; clear them first so switching chips never leaves a stale filter
+  severity.value = ''; q.minAmount = ''; q.dateFrom = ''; q.dateTo = ''
+  if (key === 'flagged') { severity.value = 'ANY' }
   else if (key === 'high') { severity.value = 'HIGH' }
-  else if (key === 'big') { severity.value = ''; q.minAmount = '100000000' }
-  else if (key === 'year') { severity.value = ''; const y = new Date().getFullYear(); q.dateFrom = `${y}-01-01`; q.dateTo = `${y}-12-31` }
+  else if (key === 'big') { q.minAmount = '100000000' }
+  else if (key === 'year') { const y = new Date().getFullYear(); q.dateFrom = `${y}-01-01`; q.dateTo = `${y}-12-31` }
   doSearch()
 }
 function resetFilters() {

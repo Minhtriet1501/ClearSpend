@@ -22,7 +22,7 @@ public class AnomalyController {
 
     @GetMapping("/flags")
     public List<Flag> flags() {
-        return flagRepo.findTop50ByOrderByCreatedAtDesc();
+        return flagRepo.findAll();
     }
 
 }
